@@ -1,0 +1,43 @@
+# Publishes Manifest/tree.json, a copy of the GitHub API's tree of this repository with the sizes. The loader reads
+# it from raw.githubusercontent.com when the API refuses (rate limit of 60 requests per hour per IP without a token),
+# so a computer without kept data can still install. The release info has its own copy: rebrand.py uploads
+# <brand>.json beside each build. Commits made with GITHUB_TOKEN don't start workflows, so the manifest commit doesn't
+# trigger this workflow again.
+name: Manifest
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['Manifest/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Tree
+        run: |
+          mkdir -p Manifest
+          git -c core.quotePath=false ls-tree -r -l HEAD | grep -v $'\tManifest/' \
+            | jq -R -s '{tree: [split("\n")[] | select(length > 0) | capture("^(?<mode>\\S+) (?<type>\\S+) (?<sha>\\S+) +(?<size>\\S+)\\t(?<path>.*)$") | {path, type, sha, size: (.size | tonumber? // 0)}]}' \
+            > Manifest/tree.json
+
+      - name: Commit
+        run: |
+          git add Manifest
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update manifest"
+          git push
