@@ -93,7 +93,7 @@
     {
       "path": "Data/Offset/output/buttons.json",
       "type": "blob",
-      "sha": "57dede3a77e1352c4bb838ecbd3fbdacf37da8dc",
+      "sha": "e888b3051231f60e6cbbb708ba9dd147ab021653",
       "size": 411
     },
     {
@@ -105,8 +105,8 @@
     {
       "path": "Data/Offset/output/offsets.json",
       "type": "blob",
-      "sha": "42206128c9dc598f63b196407b2862c310011737",
-      "size": 1235
+      "sha": "0f97d6278130d91ee46e6bb1d479b432e87a9fff",
+      "size": 1310
     },
     {
       "path": "Data/Offset/output/signatures.json",
