@@ -9,8 +9,8 @@
     {
       "path": "Config/ConfigDefault.ini",
       "type": "blob",
-      "sha": "136e7192bf39011c8e07355ea7eafd3d14a804a2",
-      "size": 6665
+      "sha": "bf8f61c41234c4c2b14873146dd3f72bc001d9d0",
+      "size": 6651
     },
     {
       "path": "Data/GrenadeHelper/cs_italy.vesta.json",
@@ -83,12 +83,6 @@
       "type": "blob",
       "sha": "b0d0f8ba3f3b2e7c9e7826705fe85cfd18fa03d8",
       "size": 16096
-    },
-    {
-      "path": "Data/GrenadeHelper/packages.json",
-      "type": "blob",
-      "sha": "74ac77b98973bcbaafab1e80d964f5db92ee0ae3",
-      "size": 19
     },
     {
       "path": "Data/Offset/output/buttons.json",
